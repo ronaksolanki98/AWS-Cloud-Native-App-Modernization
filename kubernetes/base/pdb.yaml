@@ -1,0 +1,10 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: vprofile-app
+  namespace: vprofile
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: vprofile-app

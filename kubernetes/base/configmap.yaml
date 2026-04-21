@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: vprofile-app-config
+  namespace: vprofile
+data:
+  DB_HOST: vprofile-mysql.example.internal
+  DB_PORT: "3306"
+  DB_NAME: accounts
+  DB_USER: admin
+  MEMCACHED_HOST: vprofile-memcached.example.internal
+  MEMCACHED_PORT: "11211"
+  RABBITMQ_HOST: rabbitmq.example.internal
+  RABBITMQ_PORT: "5671"
+  RABBITMQ_USER: rabbit

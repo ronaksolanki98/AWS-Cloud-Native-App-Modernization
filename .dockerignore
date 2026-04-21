@@ -1,0 +1,11 @@
+.git
+.github
+.terraform
+.env
+docs
+tests
+infrastructure
+kubernetes
+ci-cd
+configs/generated
+*.md

@@ -1,0 +1,18 @@
+resources:
+  - ../../base
+
+patches:
+  - target:
+      kind: Deployment
+      name: vprofile-app
+    patch: |-
+      - op: replace
+        path: /spec/replicas
+        value: 3
+  - target:
+      kind: Ingress
+      name: vprofile-app
+    patch: |-
+      - op: replace
+        path: /spec/rules/0/host
+        value: app.example.com

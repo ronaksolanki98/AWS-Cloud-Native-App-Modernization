@@ -1,0 +1,32 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: vprofile-mysql
+    environment:
+      MYSQL_DATABASE: accounts
+      MYSQL_USER: admin
+      MYSQL_PASSWORD: replace-me
+      MYSQL_ROOT_PASSWORD: replace-me-root
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  memcached:
+    image: memcached:1.6-alpine
+    container_name: vprofile-memcached
+    ports:
+      - "11211:11211"
+
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    container_name: vprofile-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: rabbit
+      RABBITMQ_DEFAULT_PASS: replace-me
+    ports:
+      - "5672:5672"
+      - "15672:15672"
